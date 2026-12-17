@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insula</title>
+<meta name="claude:search" content="An immersive scrolling landing page for Insula, a private travel and concierge service on Mallorca. It opens on the Earth from space and flies through the clouds into a dawn photograph, then follows a glowing map of the island that zooms into the mountains for four promises and glides across to Palma for a trip planner. A floating menu pill opens About and island history pages, and the page ends on a framed view of the bay.">
+<meta name="description" content="Private travel and concierge in Mallorca, from someone born and raised on the island">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/earth-day.webp" media="(min-width:900px)">
+<link rel="preload" as="image" href="/earth-day-2k.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="/wide-8k.webp" media="(min-width:900px)">
+<link rel="preload" as="image" href="/wide-4k.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="/near-6k.webp" media="(min-width:900px)">
+<link rel="preload" as="image" href="/near-4k.webp" media="(max-width:899px)">
+<link rel="canonical" href="https://insulamallorca.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insula">
+<meta property="og:description" content="Private travel and concierge in Mallorca, from someone born and raised on the island">
+<meta property="og:url" content="https://insulamallorca.com/">
+<meta property="og:image" content="https://insulamallorca.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Insula","description":"Private travel and concierge in Mallorca, from someone born and raised on the island","url":"https://insulamallorca.com/","image":"https://insulamallorca.com/og.jpg","email":"insula.help@gmail.com","telephone":"+14079681795","priceRange":"$$$$","founder":{"@type":"Person","name":"Kirill"},"address":{"@type":"PostalAddress","addressLocality":"Palma de Mallorca","addressCountry":"ES"},"areaServed":{"@type":"Place","name":"Mallorca, Spain"},"knowsLanguage":["en","es","ca"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Orbit to island, then one continuous deep sea blue that carries a light blue planner card and a framed view of the bay; one marine accent, serif display over a quiet grotesque */
+:root{
+  --abyss:#061722; --deep:#0A2130; --card:#102B3B; --mist:#ECEAE4; --haze:#9DB0B8; --dim:#5F7A88;
+  --sea:#6FB4C4; --marine:#2E6A73; --ink:#0E1A22;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--deep)}
+html.locked,html.locked body{overflow:hidden}
+body{margin:0;background:var(--deep);color:var(--mist);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3,p{margin:0;font-weight:300;text-wrap:balance}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--sea);outline-offset:4px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px);width:100%}
+.js [data-a]{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.2s var(--ease),transform 1.3s var(--ease),filter 1.2s var(--ease);transition-delay:var(--d,0s)}
+.js [data-a].in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-a]{opacity:1;transform:none;filter:none}}
+</style>
+
+<style>
+.fdr{grid-template-columns:auto 1fr!important;align-items:center;gap:clamp(24px,4vw,48px)!important}
+.fdr-ph{width:clamp(150px,18vw,220px)!important;max-width:none!important;border-radius:22px!important}
+.fdr-ph img{filter:none}
+.fdr-q{font-family:var(--display);font-size:clamp(24px,2.6vw,34px)!important;line-height:1.25!important;color:var(--mist);max-width:20ch}
+@media(max-width:700px){.fdr{grid-template-columns:1fr!important;justify-items:start}.fdr-ph{width:150px!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* cursor and brand */
+.cur{position:fixed;top:0;left:0;z-index:300;width:34px;height:34px;border-radius:50%;pointer-events:none;
+  border:1px solid #fff;mix-blend-mode:difference;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);
+  transition:width .4s var(--ease),height .4s var(--ease),background .4s}
+.cur.big{width:74px;height:74px;background:#fff}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){.cur{display:none}}
+.brand{position:fixed;top:22px;left:clamp(20px,5vw,64px);z-index:250;font-family:var(--display);font-size:24px;
+  letter-spacing:.28em;text-indent:.28em;color:#fff;mix-blend-mode:difference;text-decoration:none}
+</style>
+
+<div class="cur" id="cur" aria-hidden="true"></div>
+<style>
+/* dynamic island: hides while you scroll down, returns when you scroll up or reach the planner */
+.di{position:fixed;top:14px;left:50%;z-index:250;width:208px;transform:translate(-50%,0);border-radius:26px;color:#f6f4ef;
+  background:rgba(13,38,50,.5);
+  backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+  box-shadow:inset 0 0 0 1px rgba(150,205,215,.14),0 16px 44px rgba(4,14,20,.24);
+  overflow:hidden;transition:width .7s var(--ease),border-radius .7s var(--ease),transform .7s var(--ease),opacity .45s var(--ease),background .5s}
+.di.hide{transform:translate(-50%,-150%);opacity:0;pointer-events:none}
+.has-orbit .di{transform:translate(-50%,-150%);opacity:0;pointer-events:none}
+.di.open{width:min(94vw,640px);border-radius:30px;background:rgba(13,38,50,.68)}
+.di-pill{position:relative;width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:11px;padding:0 20px;color:inherit;background:none;border:0;cursor:pointer;font:inherit}
+.di-mark{width:24px;height:24px;flex:none}
+.di-mark circle{fill:none;stroke:currentColor;stroke-width:4}
+.di-mark path{fill:currentColor;opacity:.92}
+.di-brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:22px;letter-spacing:.3em;margin-right:-.3em;line-height:1;transform:translateY(-1px)}
+.di-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.di.open .di-panel{grid-template-rows:1fr}
+.di-in{overflow:hidden;min-height:0}
+.di-body{padding:4px 14px 16px}
+.di-body>*{opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .55s var(--ease)}
+.di.open .di-body>*{opacity:1;transform:none;transition-delay:calc(.16s + var(--k)*.06s)}
+.di-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.di-c{position:relative;display:block;height:132px;border-radius:20px;overflow:hidden;color:#f6f4ef;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.di-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.di-c::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,22,30,.86),rgba(8,22,30,.15) 70%)}
+.di-c span{position:absolute;left:16px;right:16px;bottom:13px;z-index:1}
+.di-c b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:25px;line-height:1.05}
+.di-c small{display:block;font-size:14px;color:rgba(246,244,239,.78);margin-top:3px}
+.di-c:hover img,.di-c:focus-visible img{transform:scale(1.06)}
+.di-cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding:15px;border-radius:100px;background:#f6f4ef;color:#12151a;text-decoration:none;font-size:17px;transition:background .3s}
+.di-cta svg{width:16px;height:16px}
+.di-cta:hover{background:#dfeef0}
+.di-trust{display:block;margin:13px 8px 0;line-height:1.45;font-size:13.5px;color:rgba(246,244,239,.72);text-align:center}
+.di-trust svg{width:15px;height:15px;color:var(--sea);vertical-align:-3px;margin-right:7px}
+@media(max-width:600px){.di{width:186px}.di-brand{font-size:20px}.di-c{height:116px}.di-c b{font-size:22px}.di-c small{font-size:13px}.di-body{padding:2px 10px 12px}.di-trust{font-size:12.5px}}
+/* pages: About Insula and The island, a sheet that rises over the site */
+.pg{position:fixed;inset:0;z-index:270;visibility:hidden;pointer-events:none;transition:visibility 0s .9s}
+.pg.open{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.pg-dim{position:absolute;inset:0;background:rgba(2,9,14,.6);opacity:0;transition:opacity .7s var(--ease)}
+.pg.open .pg-dim{opacity:1}
+.pg-sheet{position:absolute;left:0;right:0;top:10px;bottom:0;border-radius:32px 32px 0 0;overflow:hidden;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(111,180,196,.14),transparent 70%),var(--deep);
+  box-shadow:0 -20px 80px rgba(0,0,0,.4);transform:translateY(104%);transition:transform .95s var(--ease)}
+.pg.open .pg-sheet{transform:none}
+.pg-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px)}
+.pg-tabs{display:flex;gap:4px;padding:4px;border-radius:100px;background:rgba(255,255,255,.06)}
+.pg-tabs button{padding:10px 18px;border-radius:100px;font-size:14px;color:var(--haze);transition:background .4s var(--ease),color .3s}
+.pg-tabs button.on{background:var(--mist);color:var(--ink)}
+.pg-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);transition:background .3s,transform .5s var(--ease)}
+.pg-x:hover{background:rgba(255,255,255,.14);transform:rotate(90deg)}
+.pg-x svg{width:18px;height:18px}
+.pg-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.pg-view{display:none;padding-bottom:clamp(80px,12vh,140px)}
+.pg-view.on{display:block}
+.rv{opacity:0;transform:translateY(46px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.pg-hero{padding:clamp(40px,9vh,110px) 0 clamp(40px,7vh,80px)}
+.pg-lab{font-family:var(--display);font-style:italic;color:var(--sea);font-size:clamp(20px,2vw,26px);margin-bottom:18px}
+.pg-h{font-family:var(--display);font-size:clamp(40px,6vw,88px);line-height:1.02;letter-spacing:-.02em;max-width:18ch}
+.pg-p{color:var(--haze);font-size:clamp(17px,1.6vw,21px);line-height:1.6;max-width:46ch;margin-top:22px}
+.pg-sec{font-family:var(--display);font-size:clamp(30px,3.6vw,48px);line-height:1.05;margin:clamp(30px,5vh,60px) 0 clamp(22px,3vw,34px)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{border-radius:22px;padding:clamp(24px,2.6vw,34px);min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--card)}
+.tcard h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.3vw,30px);line-height:1.1;margin-bottom:10px}
+.tcard p{color:var(--haze);font-size:15px;line-height:1.55}
+.tl{display:grid;gap:6px;margin-top:10px}
+.tl-row{display:grid;grid-template-columns:minmax(120px,260px) 1fr;gap:clamp(18px,4vw,60px);align-items:baseline;padding:clamp(18px,3vh,30px) 0}
+.tl-y{font-family:var(--display);color:var(--sea);font-size:clamp(30px,3.6vw,54px);line-height:1;font-variant-numeric:tabular-nums}
+.tl-t{font-family:var(--display);font-size:clamp(22px,2.3vw,32px);line-height:1.25;max-width:30ch}
+.pg-go{margin-top:clamp(40px,7vh,80px)}
+.fdr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center;margin-bottom:14px}
+.fdr-ph{margin:0;position:relative;aspect-ratio:4/5;max-width:440px;border-radius:30px;overflow:hidden;background:var(--card);
+  box-shadow:0 40px 90px rgba(0,0,0,.4),inset 0 0 0 1px rgba(111,180,196,.14)}
+.fdr-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.fdr-ph:hover img{transform:scale(1.03)}
+.fdr-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(10,33,48,.45));pointer-events:none}
+.fdr-n{font-family:var(--display);font-weight:300;font-size:clamp(46px,6vw,84px);line-height:1;letter-spacing:-.02em}
+.fdr-t .pg-p{margin-top:16px}
+.duo{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:800px){.trio,.duo,.fdr{grid-template-columns:1fr}.tcard{min-height:0}.tl-row{grid-template-columns:1fr;gap:6px}.fdr-ph{max-width:min(86vw,400px)}}
+</style>
+
+<nav class="di hide" id="di" aria-label="Menu">
+  <button class="di-pill" id="diPill" aria-expanded="false" aria-controls="diPanel" aria-label="Open the Insula menu"><svg class="di-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path transform="translate(60 60) scale(.68) translate(-60 -58)" d="M105.6 61.4 Q110.0 53.8 105.8 49.1 Q101.6 44.4 96.1 46.5 Q90.5 48.6 87.0 45.6 Q83.5 42.5 82.9 39.4 Q82.2 36.3 86.1 34.4 Q89.9 32.4 85.7 32.5 Q81.6 32.6 80.5 30.5 Q79.5 28.5 85.2 26.5 Q91.0 24.4 90.5 22.7 Q90.0 20.9 71.8 24.2 Q53.5 27.6 33.0 38.3 Q12.4 49.0 11.2 51.8 Q10.0 54.6 14.4 57.2 Q18.7 59.8 20.3 64.1 Q22.0 68.4 25.5 64.4 Q29.0 60.5 34.5 60.7 Q39.9 60.9 42.0 72.7 Q44.0 84.4 51.0 85.5 Q58.0 86.6 62.2 92.9 Q66.5 99.1 75.9 93.6 Q85.2 88.1 87.1 83.0 Q89.0 77.9 95.1 73.4 Q101.2 68.9 105.6 61.4 Z"/></svg><span class="di-brand">Insula</span></button>
+  <div class="di-panel" id="diPanel"><div class="di-in"><div class="di-body">
+    <div class="di-cards" style="--k:0">
+      <a class="di-c" href="#about" data-page="about"><img src="/di-marina.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span><b>About Insula</b><small>Your private concierge</small></span></a>
+      <a class="di-c" href="#island" data-page="island"><img src="/di-palma.webp" alt="" loading="lazy" decoding="async" style="object-position:55% 60%"><span><b>The island</b><small>Three thousand years of history</small></span></a>
+    </div>
+    <a class="di-cta" href="#plan" id="diPlan" style="--k:1">Plan your stay<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <p class="di-trust" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Trusted by the island's finest hotels and luxury real estate firms</p>
+  </div></div></div>
+</nav>
+
+<div class="pg" id="pg" aria-hidden="true">
+  <div class="pg-dim" id="pgDim"></div>
+  <div class="pg-sheet" role="dialog" aria-modal="true" aria-label="Insula">
+    <div class="pg-top">
+      <div class="pg-tabs" role="tablist"><button data-t="about" role="tab">About Insula</button><button data-t="island" role="tab">The island</button></div>
+      <button class="pg-x" id="pgX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="pg-scroll" id="pgScroll">
+      <section class="pg-view" data-v="about"><div class="wrap">
+        <div class="pg-hero">
+          <h2 class="pg-h rv" style="--d:.06s">A private concierge for Mallorca, run by someone who calls it home</h2>
+          <p class="pg-p rv" style="--d:.12s">Insula was founded by Kirill, born and raised on the island, to share the Mallorca that never makes it into a guidebook</p>
+        </div>
+        <h3 class="pg-sec rv">How it works</h3>
+        <div class="trio">
+          <div class="tcard rv"><h3>Tell us what you love</h3><p>A short conversation about how you like to travel, who is coming and what the trip is for</p></div>
+          <div class="tcard rv" style="--d:.08s"><h3>We shape your days</h3><p>Villas, boats, tables and guides chosen around you, with every cost shown before anything is booked</p></div>
+          <div class="tcard rv" style="--d:.16s"><h3>You simply arrive</h3><p>Everything is ready, and one person on the island looks after you from the first morning to the last</p></div>
+        </div>
+        <a class="go pg-go rv" href="#plan" data-plan><span>Plan your stay</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div></section>
+      <section class="pg-view" data-v="island"><div class="wrap">
+        <div class="pg-hero">
+          <h2 class="pg-h rv" style="--d:.06s">Three thousand years of island life</h2>
+          <p class="pg-p rv" style="--d:.12s">Every people who came to Mallorca left something behind, and you can still find all of it</p>
+        </div>
+        <div class="tl">
+          <div class="tl-row rv"><span class="tl-y">Around 1000 BC</span><span class="tl-t">The Talaiotic people raise stone towers that still stand across the island</span></div>
+          <div class="tl-row rv"><span class="tl-y">123 BC</span><span class="tl-t">Rome arrives and founds Palma and Pollentia</span></div>
+          <div class="tl-row rv"><span class="tl-y">902</span><span class="tl-t">The island becomes Mayurqa, and Moorish engineers lay water channels still used on farms today</span></div>
+          <div class="tl-row rv"><span class="tl-y">1229</span><span class="tl-t">James I of Aragon takes the island, and work begins on La Seu, the cathedral above the sea</span></div>
+          <div class="tl-row rv"><span class="tl-y">1838</span><span class="tl-t">Chopin and George Sand spend the winter in Valldemossa</span></div>
+          <div class="tl-row rv"><span class="tl-y">2011</span><span class="tl-t">Unesco lists the Serra de Tramuntana as a World Heritage cultural landscape</span></div>
+          <div class="tl-row rv"><span class="tl-y">Today</span><span class="tl-t">Still a place of long lunches, village festivals and a language of its own, Mallorquí</span></div>
+        </div>
+        <a class="go pg-go rv" href="#plan" data-plan><span>Plan your stay</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div></section>
+    </div>
+  </div>
+</div>
+
+
+<style>
+/* orbit */
+.orbit{position:fixed;inset:0;z-index:200;background:#000;cursor:pointer;display:none}
+.has-orbit .orbit{display:block}
+#globe{position:absolute;inset:0;width:100%;height:100%;display:block}
+.haze{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(#d4e0d8,#dce5dd 38%,#e5e2d0 62%,#e7dabd 82%,#dcc7a4)}
+.marker{position:absolute;left:0;top:0;opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;will-change:transform,opacity}
+.marker i{position:relative;width:9px;height:9px;border-radius:50%;background:var(--sea);box-shadow:0 0 18px 4px rgba(111,180,196,.6);flex:none}
+.marker i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(111,180,196,.7);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
+.marker span{font-family:var(--display);font-style:italic;font-size:clamp(22px,2.2vw,30px);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.pitch{position:absolute;left:0;right:0;top:clamp(76px,11svh,120px);text-align:center;pointer-events:none;transition:opacity 1s var(--ease),transform 1.2s var(--ease),filter 1s var(--ease)}
+.pitch h2{font-family:var(--display);font-weight:300;color:#fff;font-size:clamp(40px,5.6vw,80px);line-height:1;letter-spacing:-.015em;
+  opacity:0;transform:translateY(30px);filter:blur(8px);animation:pin 1.8s var(--ease) .5s forwards}
+.pitch h2 em{font-style:italic;color:var(--sea)}
+@keyframes pin{to{opacity:1;transform:none;filter:none}}
+@keyframes breathe{50%{opacity:.35}}
+.tap{position:absolute;left:0;right:0;bottom:clamp(28px,6svh,56px);margin:0;text-align:center;color:rgba(255,255,255,.78);font-size:17px;pointer-events:none;
+  opacity:0;animation:pin 1.6s var(--ease) 1.4s forwards,breathe 3.2s ease-in-out 3.2s infinite}
+.orbit.flying .pitch{opacity:0;transform:translateY(-30px);filter:blur(8px)}
+.orbit.flying .tap{animation:none;opacity:0;transition:opacity .6s}
+</style>
+
+<div class="orbit" id="orbit" role="button" tabindex="0" aria-label="Fly to Mallorca">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="haze" id="haze"></div>
+  <div class="marker" id="marker" aria-hidden="true"><i></i><span>Mallorca</span></div>
+  <div class="pitch"><h2>Mallorca is <em>waiting</em></h2></div>
+  <p class="tap" id="tap">Click anywhere to arrive</p>
+</div>
+
+<style>
+/* arrival, then a sideways swipe to the island */
+.h-scene{position:relative;height:620svh;background:var(--deep)}
+.h-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--deep)}
+.track{display:flex;width:200vw;height:100%;will-change:transform}
+.panel{position:relative;width:100vw;height:100%;flex:none;overflow:hidden}
+.pa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 58%;transform:scale(1.2);transition:transform 3.2s var(--ease)}
+.arrived .pa img{transform:scale(1.04)}
+.pa-dim{position:absolute;inset:0;background:var(--deep);opacity:0}
+.h-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(104px,15svh,160px) 20px 0;pointer-events:none}
+h1{font-family:var(--display);color:var(--ink);font-size:clamp(50px,7vw,104px);line-height:.98;letter-spacing:-.02em}
+h1 em{font-style:italic;font-weight:300}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block;transform:translateY(105%);transition:transform 1.6s var(--ease) .4s}
+.ln:nth-child(2)>span{transition-delay:.56s}
+.arrived .ln>span{transform:none}
+.cta-wrap{position:absolute;left:0;right:0;bottom:clamp(30px,7svh,64px);display:flex;justify-content:center;
+  opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease) 1.1s,transform 1.4s var(--ease) 1.1s}
+.arrived .cta-wrap{opacity:1;transform:none}
+.go{display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border-radius:100px;background:var(--mist);color:var(--ink);
+  text-decoration:none;font-size:16px;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.3);transition:color .3s}
+.go::after{content:"";position:absolute;inset:0;background:var(--sea);transform:translateY(101%);transition:transform .6s var(--ease)}
+.go:hover::after{transform:none}
+.go span,.go svg{position:relative;z-index:1}
+.go svg{width:16px;height:16px;transform:rotate(90deg)}
+@media(max-width:720px){.pa img{object-position:40% 30%}}
+.pb{background:radial-gradient(ellipse at 50% 55%,rgba(111,180,196,.13),transparent 62%),var(--deep)}
+.ibox{position:absolute;left:50%;top:50%;width:min(92vw,104svh);aspect-ratio:112/96;transform:translate(-50%,-50%)}
+.isle{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.isle .f{fill:var(--sea);opacity:0}
+.isle .o{fill:none;stroke:var(--sea);stroke-width:var(--sw,.45);stroke-linejoin:round}
+.isle .og{fill:none;stroke:var(--sea);stroke-width:var(--gw,1.5);stroke-linejoin:round;opacity:.16}
+.isle .pl{opacity:0}
+.isle .dot{fill:var(--sea)}
+.isle .ring{fill:none;stroke:var(--sea);stroke-width:.35;transform-origin:center;transform-box:fill-box;animation:pring 2.6s var(--ease) infinite}
+@keyframes pring{from{transform:scale(.3)}to{transform:scale(2.6);opacity:0}}
+.isle .nm{font-family:var(--display);font-style:italic;font-size:3.6px;fill:var(--mist);opacity:.85}
+.itxt{position:absolute;left:50%;top:50%;width:min(92vw,1180px);transform:translate(-50%,-50%);text-align:center}
+.itxt .lab{font-family:var(--display);font-style:italic;color:var(--sea);font-size:clamp(20px,2.2vw,30px);margin-bottom:.8em;opacity:0}
+.big{font-family:var(--display);font-size:clamp(40px,6.2vw,96px);line-height:1.04;letter-spacing:-.02em;max-width:22ch;margin:0 auto}
+.big .w{display:inline-block;opacity:0}
+.itxt .more{color:var(--haze);font-size:clamp(16px,1.5vw,21px);margin:1.3em auto 0;max-width:none;text-wrap:wrap;opacity:0}
+@media(max-width:720px){.itxt .more{max-width:34ch;text-wrap:balance}.itxt .more .brk{display:none}}
+.prom-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;will-change:transform,opacity}
+.prom-ov.on{pointer-events:auto}
+/* chapters: the map settles on a place and its story appears beside it */
+.chap{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity}
+.chap::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,25,34,.88) 0,rgba(9,25,34,.55) 38%,transparent 62%)}
+.chap.on{pointer-events:auto}
+.chap-in{transform:translateY(calc(-50% + var(--dy,0px)))}
+.chap-c::before{background:radial-gradient(ellipse 70% 62% at 50% 44%,rgba(9,25,34,.9),rgba(9,25,34,.55) 62%,rgba(9,25,34,.15))}
+.chap-c .chap-in{left:50%;top:44%;width:min(86vw,980px);text-align:center;transform:translate(-50%,calc(-50% + var(--dy,0px)))}
+.chap-h.big{font-size:clamp(56px,7.4vw,116px);line-height:.98;letter-spacing:-.025em}
+.chap-h.big em{font-style:italic;font-weight:300;color:var(--sea)}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>*{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.chap.on .ln>*{transform:none}.chap.on .ln:nth-child(2)>*{transition-delay:.12s}
+.chap-p.lead{max-width:34em;margin:clamp(22px,3.4vh,34px) auto 0;font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:rgba(232,236,234,.8);
+  opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease) .3s,transform 1.2s var(--ease) .3s}
+.chap-c .chap-a{opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease) .45s,transform 1.2s var(--ease) .45s,background .3s,border-color .3s}
+.chap-c.on .chap-p.lead,.chap-c.on .chap-a{opacity:1;transform:none}
+.rings{position:absolute;left:50%;top:80%;width:0;height:0}
+.rings i{position:absolute;left:-36vmin;top:-36vmin;width:72vmin;height:72vmin;border-radius:50%;border:1px solid rgba(111,180,196,.45);opacity:0;transform:scale(.06)}
+.chap-c.on .rings i{animation:ring 6s cubic-bezier(.2,.6,.3,1) infinite}
+.chap-c.on .rings i:nth-child(2){animation-delay:2s}.chap-c.on .rings i:nth-child(3){animation-delay:4s}
+@keyframes ring{0%{opacity:0;transform:scale(.06)}12%{opacity:.9}100%{opacity:0;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.chap-c.on .rings i{animation:none}}
+.nextc{position:absolute;left:50%;bottom:clamp(22px,4svh,40px);z-index:3;width:46px;height:46px;margin-left:-23px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:#f6f4ef;background:rgba(13,38,50,.45);border:0;box-shadow:inset 0 0 0 1px rgba(150,205,215,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .7s var(--ease),transform .9s var(--ease),background .3s}
+.nextc svg{width:20px;height:20px;animation:nudge 2.6s ease-in-out infinite}
+.nextc.on{opacity:1;pointer-events:auto;transform:none}
+.nextc:hover{background:rgba(111,180,196,.3)}
+@keyframes nudge{50%{transform:translateY(3px)}}
+@media(max-width:899px){.nextc{display:none}}
+.chap-in{position:absolute;left:clamp(28px,8vw,150px);top:50%;transform:translateY(calc(-50% + var(--dy,0px)));width:min(42vw,540px)}
+.chap-lab{font-family:var(--display);font-style:italic;color:var(--sea);font-size:clamp(19px,1.7vw,24px);margin:0 0 12px}
+.chap-h{font-family:var(--display);font-weight:400;font-size:clamp(38px,4.3vw,62px);line-height:1.04;letter-spacing:-.02em;color:var(--mist);margin:0}
+.chap-wide .chap-in{width:min(48vw,660px)}
+.chap-tl{list-style:none;margin:clamp(30px,5vh,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,40px)}
+.chap-tl li{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.chap.on .chap-tl li{opacity:1;transform:none}
+.chap.on .chap-tl li:nth-child(2){transition-delay:.14s}.chap.on .chap-tl li:nth-child(3){transition-delay:.28s}
+.chap-tl b{display:block;white-space:nowrap;font-family:var(--display);font-style:italic;font-weight:300;color:var(--sea);font-size:clamp(40px,3.6vw,54px);line-height:1;letter-spacing:-.01em;margin-bottom:12px}
+.chap-tl span{display:block;color:var(--haze);font-size:16.5px;line-height:1.5}
+.chap-me{display:flex;gap:20px;align-items:center;margin-top:clamp(22px,3.4vh,34px)}
+.chap-me img{width:100px;height:100px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(232,236,234,.18)}
+.chap-p{color:var(--haze);font-size:18px;line-height:1.5;margin:0}
+.chap-p2{margin-top:22px}
+.chap-a{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:var(--mist);font-size:17px;text-decoration:none;padding:13px 22px;border-radius:100px;border:1px solid rgba(232,236,234,.28);transition:background .3s,border-color .3s}
+.chap-a svg{width:16px;height:16px}
+.chap-a:hover,.chap-a:focus-visible{background:rgba(111,180,196,.14);border-color:var(--sea)}
+@media(max-width:899px){
+  .chap::before{background:linear-gradient(0deg,rgba(9,25,34,.96) 0,rgba(9,25,34,.8) 45%,transparent 72%)}
+  .chap-in{left:22px;right:22px;width:auto;top:auto;bottom:max(26px,4svh);transform:translateY(var(--dy,0px))}
+  .chap-c::before{background:radial-gradient(ellipse 95% 55% at 50% 42%,rgba(9,25,34,.92),rgba(9,25,34,.5) 70%,rgba(9,25,34,.2))}
+  .chap-c .chap-in{left:20px;right:20px;width:auto;top:42%;bottom:auto;transform:translateY(calc(-50% + var(--dy,0px)))}
+  .chap-h.big{font-size:clamp(44px,12.6vw,58px)}
+  .chap-p.lead{font-size:16.5px}
+  .chap-h{font-size:clamp(30px,8.4vw,40px)}
+  .chap-wide .chap-in{width:auto}
+  .chap-tl{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .chap-tl li{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:baseline}
+  .chap-tl b{font-size:30px;margin:0;white-space:nowrap}.chap-tl span{font-size:15px}
+  .chap-me img{width:80px;height:80px}.chap-p{font-size:16px}
+  .chap-a{margin-top:18px;font-size:16px;padding:12px 20px}
+}
+</style>
+
+<section class="h-scene" id="top">
+  <div class="h-stage">
+    <div class="track" id="track">
+      <div class="panel pa">
+        <picture>
+          <source media="(max-width:720px)" srcset="/hero-p-900.webp 900w, /hero-p-1400.webp 1400w" sizes="100vw">
+          <img src="/hero-w-2000.webp" srcset="/hero-w-1280.webp 1280w, /hero-w-2000.webp 2000w" sizes="100vw" width="2000" height="1250" decoding="async" alt="Cap de Formentor at first light, Mallorca">
+        </picture>
+        <div class="pa-dim" id="paDim"></div>
+        <div class="h-in" id="hIn"><h1><span class="ln"><span>Arrive a visitor</span></span><span class="ln"><span>Leave a <em>local</em></span></span></h1></div>
+        <div class="cta-wrap"><a class="go mag" id="go" href="#plan"><span>Plan your stay</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="panel pb">
+        <div class="ibox" id="ibox">
+          <svg class="isle" viewBox="4 10 112 96" aria-hidden="true">
+            <path class="f" id="isleF" d="M105.6 61.4 Q110.0 53.8 105.8 49.1 Q101.6 44.4 96.1 46.5 Q90.5 48.6 87.0 45.6 Q83.5 42.5 82.9 39.4 Q82.2 36.3 86.1 34.4 Q89.9 32.4 85.7 32.5 Q81.6 32.6 80.5 30.5 Q79.5 28.5 85.2 26.5 Q91.0 24.4 90.5 22.7 Q90.0 20.9 71.8 24.2 Q53.5 27.6 33.0 38.3 Q12.4 49.0 11.2 51.8 Q10.0 54.6 14.4 57.2 Q18.7 59.8 20.3 64.1 Q22.0 68.4 25.5 64.4 Q29.0 60.5 34.5 60.7 Q39.9 60.9 42.0 72.7 Q44.0 84.4 51.0 85.5 Q58.0 86.6 62.2 92.9 Q66.5 99.1 75.9 93.6 Q85.2 88.1 87.1 83.0 Q89.0 77.9 95.1 73.4 Q101.2 68.9 105.6 61.4 Z"/>
+            <path class="og" id="isleG" d="M105.6 61.4 Q110.0 53.8 105.8 49.1 Q101.6 44.4 96.1 46.5 Q90.5 48.6 87.0 45.6 Q83.5 42.5 82.9 39.4 Q82.2 36.3 86.1 34.4 Q89.9 32.4 85.7 32.5 Q81.6 32.6 80.5 30.5 Q79.5 28.5 85.2 26.5 Q91.0 24.4 90.5 22.7 Q90.0 20.9 71.8 24.2 Q53.5 27.6 33.0 38.3 Q12.4 49.0 11.2 51.8 Q10.0 54.6 14.4 57.2 Q18.7 59.8 20.3 64.1 Q22.0 68.4 25.5 64.4 Q29.0 60.5 34.5 60.7 Q39.9 60.9 42.0 72.7 Q44.0 84.4 51.0 85.5 Q58.0 86.6 62.2 92.9 Q66.5 99.1 75.9 93.6 Q85.2 88.1 87.1 83.0 Q89.0 77.9 95.1 73.4 Q101.2 68.9 105.6 61.4 Z"/>
+            <path class="o" id="isleO" d="M105.6 61.4 Q110.0 53.8 105.8 49.1 Q101.6 44.4 96.1 46.5 Q90.5 48.6 87.0 45.6 Q83.5 42.5 82.9 39.4 Q82.2 36.3 86.1 34.4 Q89.9 32.4 85.7 32.5 Q81.6 32.6 80.5 30.5 Q79.5 28.5 85.2 26.5 Q91.0 24.4 90.5 22.7 Q90.0 20.9 71.8 24.2 Q53.5 27.6 33.0 38.3 Q12.4 49.0 11.2 51.8 Q10.0 54.6 14.4 57.2 Q18.7 59.8 20.3 64.1 Q22.0 68.4 25.5 64.4 Q29.0 60.5 34.5 60.7 Q39.9 60.9 42.0 72.7 Q44.0 84.4 51.0 85.5 Q58.0 86.6 62.2 92.9 Q66.5 99.1 75.9 93.6 Q85.2 88.1 87.1 83.0 Q89.0 77.9 95.1 73.4 Q101.2 68.9 105.6 61.4 Z"/>
+            <g class="pl" style="--ox:89px;--oy:23.5px"><circle class="ring" cx="89" cy="23.5" r="2.2"/><circle class="dot" cx="89" cy="23.5" r=".95"/><text class="nm" x="92.5" y="19.5">Formentor</text></g>
+            <g class="pl" style="--ox:38px;--oy:35.5px"><circle class="ring" cx="38" cy="35.5" r="2.2"/><circle class="dot" cx="38" cy="35.5" r=".95"/><text class="nm" x="35" y="31.6" text-anchor="end">Deià</text></g>
+            <g class="pl" style="--ox:37.5px;--oy:62.5px"><circle class="ring" cx="37.5" cy="62.5" r="2.2"/><circle class="dot" cx="37.5" cy="62.5" r=".95"/><text class="nm" x="34" y="67.5" text-anchor="end">Palma</text></g>
+            <g class="pl" style="--ox:66.5px;--oy:95px"><circle class="ring" cx="66.5" cy="95" r="2.2"/><circle class="dot" cx="66.5" cy="95" r=".95"/><text class="nm" x="66.5" y="102.2" text-anchor="middle">Es Trenc</text></g>
+          </svg>
+        </div>
+        <div class="itxt">
+          <p class="big" id="big">You will see Mallorca the way locals live it</p>
+          <p class="more" id="more">Quiet beaches, family run restaurants and the places<br class="brk"> most visitors never find</p>
+        </div>
+        <div class="prom-ov" id="prom">
+  <div class="space" id="space">
+    <div class="wrap">
+      <h2 class="sec" id="promH">What you can count on</h2>
+      <div class="cards" id="cards">
+        <div class="card"><h3>Your own person on the island</h3><p>One contact for everything, from the first call to the last morning</p></div>
+        <div class="card"><h3>Doors that are usually closed</h3><p>Private villas, boats and tables through people we have known for years</p></div>
+        <div class="card"><h3>Complete discretion</h3><p>Your plans, your guests and your stay remain between us</p></div>
+        <div class="card"><h3>Clear from the start</h3><p>One fee agreed upfront, and every cost shown exactly as quoted</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+        <button class="nextc" id="nextc" aria-label="Continue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="chap chap-wide" id="chF">
+          <div class="chap-in">
+            <h2 class="chap-h">Three thousand years of island life</h2>
+            <ol class="chap-tl">
+              <li><b>1000 BC</b><span>Stone towers rise across the island and many still stand</span></li>
+              <li><b>1229</b><span>James I arrives and work begins on the cathedral above the sea</span></li>
+              <li><b>2011</b><span>The Tramuntana mountains become a World Heritage site</span></li>
+            </ol>
+            <a class="chap-a" href="#island" data-page="island">The island's story<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="chap chap-c" id="chE">
+          <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="chap-in">
+            <h2 class="chap-h big"><span class="ln"><span>Born and raised</span></span><span class="ln"><em>on this island</em></span></h2>
+            <p class="chap-p lead">Our team was born and grew up on Mallorca, and the island's finest hotels and leading luxury real estate firms work with us</p>
+            <a class="chap-a" href="#about" data-page="about">About Insula<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* promise: the panel opens and the heading travels to its place */
+.prom{position:relative;height:200svh;background:var(--deep)}
+.p-stage{position:sticky;top:0;height:100svh;display:grid}
+.space{position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at 50% 52%,rgba(111,180,196,.1),transparent 72%);
+  padding:clamp(70px,9vw,120px) 0}
+.sec{font-family:var(--display);font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.02em}
+#promH{display:inline-block;transform-origin:50% 50%;will-change:transform,opacity}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(36px,5vw,60px);will-change:transform,opacity}
+.card{--mx:50%;--my:50%;border-radius:22px;padding:clamp(24px,2.6vw,34px);min-height:clamp(200px,30svh,280px);display:flex;flex-direction:column;justify-content:flex-end;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(111,180,196,.18),transparent 60%),var(--card);transition:transform .6s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-family:var(--display);font-weight:400;font-size:clamp(23px,2.3vw,31px);line-height:1.1;margin-bottom:12px}
+.card p{color:var(--haze);font-size:15px;line-height:1.55}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.card{min-height:170px}}
+@media(max-width:600px){.cards{gap:10px}.card{justify-content:flex-start;min-height:0;padding:16px;border-radius:16px}.card h3{font-size:19px;margin-bottom:6px}.card p{font-size:13px}}
+</style>
+
+
+
+<style>
+/* planner: a light blue card that rises out of the same deep blue */
+.plan{position:relative;background:var(--deep);padding:clamp(30px,6vh,70px) clamp(14px,3vw,40px) clamp(90px,14vh,150px);scroll-margin-top:0}
+.tab{max-width:1240px;margin:0 auto;border-radius:32px;color:var(--ink);overflow:hidden;transform-origin:50% 0;will-change:transform,opacity;
+  background:linear-gradient(165deg,#CBDFE8 0%,#B7D2DE 50%,#A2C2D1 100%);box-shadow:0 50px 120px rgba(0,0,0,.35)}
+.t-in{padding:clamp(48px,6.5vw,90px) clamp(22px,5vw,72px)}
+.p-head{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1s var(--ease) .1s,transform 1.2s var(--ease) .1s,filter 1s var(--ease) .1s}
+.plan.live .p-head{opacity:1;transform:none;filter:none}
+.p-h{font-family:var(--display);font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.025em;max-width:20ch}
+.p-h em{font-style:italic;color:var(--marine)}
+.p-sub{color:#4A5E66;font-size:clamp(17px,1.6vw,20px);margin-top:16px}
+.p-head.swap .p-h,.p-head.swap .p-sub{animation:hin .9s var(--ease) both}
+.p-head.swap .p-sub{animation-delay:.08s}
+@keyframes hin{from{opacity:0;transform:translateY(30px);filter:blur(6px)}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(26px,3vw,40px)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;text-align:left;color:var(--ink);
+  padding:clamp(20px,2.2vw,28px) clamp(20px,2.4vw,30px);border-radius:20px;background:rgba(255,255,255,.5);
+  transition:background .4s,transform .5s var(--ease),box-shadow .4s;
+  animation:oin .9s var(--ease) both;animation-delay:calc(var(--b,0s) + var(--i)*80ms);animation-play-state:paused}
+.plan.live .opt{animation-play-state:running}
+@keyframes oin{from{opacity:0;transform:translateX(80px);filter:blur(6px)}}
+.opts.out .opt,.fields.out{animation:oout .32s ease-in both;animation-delay:calc(var(--i,0)*30ms)}
+@keyframes oout{to{opacity:0;transform:translateX(-60px);filter:blur(6px)}}
+.opt:hover{background:rgba(255,255,255,.8);transform:translateY(-3px)}
+.opt .t{font-family:var(--display);font-size:clamp(24px,2.5vw,34px);line-height:1.15}
+.opt .tk{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(14,26,34,.07);transition:background .35s,transform .5s var(--ease),color .35s}
+.opt .tk svg{width:18px;height:18px}
+.opt .tk .ck{display:none}
+.opt.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--marine),0 12px 30px rgba(46,106,115,.14)}
+.opt.on .tk{background:var(--marine);color:#fff;transform:scale(1.08)}
+.opt.on .tk .pl{display:none}
+.opt.on .tk .ck{display:block}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(26px,3vw,40px);animation:oin .9s var(--ease) both}
+.fields input{width:100%;font:inherit;font-size:clamp(17px,1.6vw,19px);color:var(--ink);background:rgba(255,255,255,.62);border:0;border-radius:18px;padding:22px 24px;transition:background .3s,box-shadow .3s}
+.fields input::placeholder{color:#7A8D94}
+.fields input:focus{background:#fff;box-shadow:0 0 0 2px var(--marine)}
+.send{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.send a{display:flex;align-items:center;justify-content:center;gap:12px;padding:21px;border-radius:18px;text-decoration:none;font-size:17px;transition:transform .4s var(--ease),background .3s}
+.send a:hover{transform:translateY(-3px)}
+.send svg{width:21px;height:21px}
+.wa{background:#25A35F;color:#04120A}
+.wa:hover{background:#2FBA6E}
+.em{background:var(--ink);color:#F4F1EA}
+.em:hover{background:#1d2d36}
+.p-bar{display:flex;align-items:center;gap:24px;margin-top:clamp(26px,3vw,36px);min-height:56px}
+.next{display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border-radius:100px;background:var(--ink);color:#F4F1EA;font-size:16px;transition:background .3s,transform .4s var(--ease),opacity .4s}
+.next svg{width:16px;height:16px}
+.next:hover:not(:disabled){background:var(--marine);transform:translateY(-2px)}
+.next:disabled{opacity:.25;cursor:default}
+.next.pop{animation:pop .5s var(--ease)}
+@keyframes pop{40%{transform:scale(1.07)}}
+.back{color:#4A5E66;font-size:15px;padding:10px 4px;transition:color .3s}
+.back:hover{color:var(--ink)}
+.err{color:#A2432F;font-size:15px}
+@media(max-width:760px){.opts,.fields,.send{grid-template-columns:1fr}.tab{border-radius:24px}.opt{padding:16px 18px}}
+</style>
+
+<section class="plan" id="plan">
+  <div class="tab" id="tab"><div class="t-in">
+    <div class="p-head" id="pHead">
+      <h2 class="p-h" id="pH">Your time in <em>Mallorca</em></h2>
+      <p class="p-sub" id="pSub">Choose everything you would enjoy</p>
+    </div>
+    <div id="pBody"></div>
+    <div class="p-bar" id="pBar">
+      <button class="back" id="pBack" hidden>Back</button>
+      <button class="next" id="pNext" disabled>Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <span class="err" id="pErr" role="alert"></span>
+    </div>
+  </div></div>
+</section>
+
+<style>
+/* closing: the framed bay grows toward you */
+.close{position:relative;height:220svh;background:var(--deep)}
+.c-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.c-frame{position:absolute;left:50%;top:50%;width:100vw;height:100svh;transform:translate(-50%,-50%);
+  clip-path:inset(21% 18% round 32px);will-change:clip-path;box-shadow:0 40px 120px rgba(0,0,0,.4)}
+.c-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.25);will-change:transform}
+.c-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(6,23,34,.5),rgba(6,23,34,.15) 70%)}
+.quote{position:relative;z-index:1;font-family:var(--display);font-style:italic;font-weight:300;color:#fff;text-align:center;
+  font-size:clamp(26px,3.6vw,54px);line-height:1.22;max-width:none;padding:0 20px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.ql{display:block;overflow:hidden;padding:0 .1em .12em}
+.ql>span{display:block;transform:translateY(112%);opacity:0;transition:transform 1.4s var(--ease),opacity 1s var(--ease);transition-delay:calc(var(--i)*.14s)}
+.quote.in .ql>span{transform:none;opacity:1}
+
+@media(max-width:700px){.quote{font-size:clamp(22px,6.4vw,30px);max-width:16ch}}
+</style>
+
+<section class="close" id="close">
+  <div class="c-stage">
+    <div class="c-frame" id="cFrame"><img id="cImg" src="/close-2000.webp" srcset="/close-1280.webp 1280w, /close-2000.webp 2000w" sizes="100vw" width="2000" height="1498" loading="lazy" decoding="async" alt="The bay beneath Cap de Formentor at sunrise"></div>
+    <p class="quote" id="quote"><span class="ql" style="--i:0"><span>Insula opens Mallorca to the world</span></span><span class="ql" style="--i:1"><span>the way it was meant to be seen,</span></span><span class="ql" style="--i:2"><span>and makes it home</span></span><span class="ql" style="--i:3"><span>to everyone who arrives</span></span></p>
+  </div>
+</section>
+
+<style>
+/* footer */
+footer{padding:clamp(18px,2.2vw,30px) 0 clamp(40px,6vw,64px);margin-top:-8svh;position:relative;z-index:1;background:transparent}
+.f{display:flex;justify-content:space-between;align-items:baseline;gap:18px 30px;flex-wrap:wrap}
+.f-mark{font-family:var(--display);font-size:clamp(30px,3.4vw,44px);letter-spacing:.24em;line-height:1;color:var(--mist)}
+.f-info{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 14px;font-size:15px;color:var(--haze)}
+@media(max-width:600px){.f{justify-content:center;text-align:center}.f-info{justify-content:center}}
+.f-dot{color:var(--dim)}
+.f-info a{color:var(--haze);text-decoration:none;transition:color .3s}
+.f-info a:hover{color:var(--sea)}
+</style>
+
+<footer class="wrap">
+  <div class="f">
+    <div class="f-mark" data-a>Insula</div>
+    <div class="f-info" data-a style="--d:.15s"><span>Palma de Mallorca</span><span class="f-dot" aria-hidden="true">·</span><a href="mailto:insula.help@gmail.com">insula.help@gmail.com</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const FINE=matchMedia("(pointer:fine)").matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
+const eo=t=>1-Math.pow(1-t,3);
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const esine=t=>.5-.5*Math.cos(Math.PI*t);
+const $=id=>document.getElementById(id);
+const html=document.documentElement;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.2});
+document.querySelectorAll("[data-a]").forEach(el=>io.observe(el));
+function split(el){const ws=el.textContent.trim().split(/\s+/);
+  el.innerHTML=ws.map((w,i)=>'<span class="w" style="--i:'+i+'">'+w+'</span>').join(" ");return [...el.querySelectorAll(".w")];}
+const bigWords=split($("big"));
+
+/* ---------- globe ---------- */
+let G=null;
+function webglOK(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){return false;}}
+
+function makeGlobe(){
+  const D=Math.PI/180, canvas=$("globe");
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+  renderer.setClearColor(0x000000,1);renderer.autoClear=false;
+  const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(32,1,.01,200);
+  const big=innerWidth>=900, loader=new THREE.TextureLoader(), aniso=renderer.capabilities.getMaxAnisotropy();
+  const tex=(u,cb)=>{const t=loader.load(u,cb);t.anisotropy=aniso;return t;};
+  const U={day:{value:null},night:{value:null},clouds:{value:null},sun:{value:new THREE.Vector3()},shift:{value:0},ready:{value:0},det:{value:null},detR:{value:new THREE.Vector4(-18,27,22,50)},detOn:{value:0},cAmt:{value:1},bal:{value:null},balR:{value:new THREE.Vector4(-0.3,37.7,5.7,41.6)},balOn:{value:0}};
+  let loaded=0;
+  U.day.value=tex(big?"/earth-day.webp":"/earth-day-2k.webp",()=>{loaded=Math.max(loaded,1);});
+  U.night.value=tex("/earth-night.webp");
+  U.clouds.value=tex("/earth-clouds.webp");
+  const fadeIn=(k)=>{const t0=performance.now();(function f(){const v=Math.min(1,(performance.now()-t0)/700);U[k].value=v*v*(3-2*v);if(v<1)requestAnimationFrame(f);})();};
+  U.det.value=tex(big?"/wide-8k.webp":"/wide-4k.webp",()=>fadeIn("detOn"));
+  U.bal.value=tex(big?"/near-6k.webp":"/near-4k.webp",()=>fadeIn("balOn"));
+  U.clouds.value.wrapS=THREE.RepeatWrapping;
+  // sun fixed in the Earth's own frame: morning over Mallorca, night over the Atlantic
+  const ll=(lat,lon)=>{const th=(90-lat)*D,ph=(lon+180)*D;return new THREE.Vector3(-Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th));};
+  U.sun.value.copy(ll(14,64));
+  const earthMat=new THREE.ShaderMaterial({uniforms:U,
+    vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vVN;varying vec3 vVP;
+      void main(){vUv=uv;vN=normalize(position);vVN=normalize(normalMatrix*normal);
+      vec4 mv=modelViewMatrix*vec4(position,1.0);vVP=mv.xyz;gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform sampler2D day;uniform sampler2D night;uniform sampler2D clouds;uniform vec3 sun;uniform float shift;uniform float ready;uniform sampler2D det;uniform vec4 detR;uniform float detOn;uniform float cAmt;uniform sampler2D bal;uniform vec4 balR;uniform float balOn;
+      varying vec2 vUv;varying vec3 vN;varying vec3 vVN;varying vec3 vVP;
+      void main(){
+        float ndl=dot(normalize(vN),sun);
+        float lit=smoothstep(-0.14,0.24,ndl);
+        vec3 d=texture2D(day,vUv).rgb;
+        vec2 rr=(vec2(vUv.x*360.0-180.0,vUv.y*180.0-90.0)-detR.xy)/(detR.zw-detR.xy);
+        float ins=smoothstep(0.0,0.05,rr.x)*smoothstep(0.0,0.05,1.0-rr.x)*smoothstep(0.0,0.07,rr.y)*smoothstep(0.0,0.07,1.0-rr.y)*detOn;
+        d=mix(d,texture2D(det,clamp(rr,0.0,1.0)).rgb,ins);
+        vec2 rb=(vec2(vUv.x*360.0-180.0,vUv.y*180.0-90.0)-balR.xy)/(balR.zw-balR.xy);
+        float inb=smoothstep(0.0,0.12,rb.x)*smoothstep(0.0,0.12,1.0-rb.x)*smoothstep(0.0,0.16,rb.y)*smoothstep(0.0,0.16,1.0-rb.y)*balOn;
+        d=mix(d,texture2D(bal,clamp(rb,0.0,1.0)).rgb,inb);
+        vec3 n=texture2D(night,vUv).rgb*vec3(1.0,0.82,0.55)*1.7;
+        float c=texture2D(clouds,vUv+vec2(shift,0.0)).r*cAmt*(1.0-0.55*ins);
+        vec3 dayCol=d*(0.32+0.9*clamp(ndl*1.3+0.1,0.0,1.0));
+        vec3 col=mix(n*(1.0-c),dayCol,lit);
+        col=mix(col,vec3(1.0)*(0.05+0.98*clamp(ndl+0.15,0.0,1.0)),c*0.82);
+        float dusk=smoothstep(-0.18,0.0,ndl)*(1.0-smoothstep(0.0,0.32,ndl));
+        col+=vec3(1.0,0.55,0.25)*dusk*0.05*d;
+        float f=pow(1.0-max(dot(normalize(vVN),normalize(-vVP)),0.0),3.0);
+        col+=vec3(0.4,0.64,1.0)*f*(0.06+0.45*lit);
+        gl_FragColor=vec4(col*ready,1.0);
+      }`});
+  const earth=new THREE.Mesh(new THREE.SphereGeometry(1,160,160),earthMat);
+  const AU={sun:U.sun,ready:U.ready,fade:{value:1}};
+  const atmo=new THREE.Mesh(new THREE.SphereGeometry(1.065,96,96),new THREE.ShaderMaterial({uniforms:AU,side:THREE.BackSide,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
+    vertexShader:`varying vec3 vVN;varying vec3 vN;void main(){vVN=normalize(normalMatrix*normal);vN=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+    fragmentShader:`uniform vec3 sun;uniform float ready;uniform float fade;varying vec3 vVN;varying vec3 vN;
+      void main(){float i=pow(clamp(0.66-dot(vVN,vec3(0.0,0.0,1.0)),0.0,1.0),4.5);
+      float l=0.22+0.78*smoothstep(-0.35,0.45,dot(vN,sun));
+      gl_FragColor=vec4(vec3(0.42,0.66,1.0)*i*2.6*l*ready*fade,1.0);}`}));
+  const globe=new THREE.Group();globe.add(earth);globe.add(atmo);scene.add(globe);
+  // stars
+  const N=2600,pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();
+    v.multiplyScalar(60);pos.set([v.x,v.y,v.z],i*3);const b=.25+Math.pow(Math.random(),3)*.75;col.set([b,b,b*1.06],i*3);}
+  const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(pos,3));sg.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const stars=new THREE.Points(sg,new THREE.PointsMaterial({size:1.6,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.9,depthWrite:false}));
+  scene.add(stars);
+  // cloud passage, drawn over the globe in screen space
+  const oScene=new THREE.Scene(),oCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const OU={res:{value:new THREE.Vector2(1,1)},k:{value:0},t:{value:0}};
+  oScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:OU,blending:THREE.NoBlending,depthTest:false,depthWrite:false,
+    vertexShader:`void main(){gl_Position=vec4(position.xy,0.0,1.0);}`,
+    fragmentShader:`precision highp float;uniform vec2 res;uniform float k;uniform float t;
+      float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.0-2.0*f);
+        return mix(mix(h(i),h(i+vec2(1.0,0.0)),u.x),mix(h(i+vec2(0.0,1.0)),h(i+vec2(1.0,1.0)),u.x),u.y);}
+      float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<6;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=0.5;}return v;}
+      void main(){
+        vec2 uv=(gl_FragCoord.xy-0.5*res)/res.y;
+        float acc=0.0,lum=0.0;
+        vec2 sd=normalize(vec2(0.5,0.85));
+        for(int j=0;j<4;j++){
+          float fj=float(j);
+          float z=fract(fj*0.25+k*1.25);
+          float sc=mix(3.6,0.32,z*z);
+          float fade=smoothstep(0.0,0.3,z)*(1.0-smoothstep(0.82,1.0,z));
+          vec2 q=uv*sc+vec2(fj*7.31,fj*3.17)+vec2(t*0.004,0.0);
+          float w=fbm(q*0.8+3.1);
+          vec2 qq=q+0.6*vec2(w,w*0.7);
+          float d=fbm(qq);
+          float d2=fbm(qq+sd*0.07);
+          float cov=mix(0.74,0.34,k);
+          float c=smoothstep(cov,cov+0.3,d)*fade;
+          float lit=clamp(0.6+(d-d2)*6.5,0.0,1.0);
+          float dens=smoothstep(cov,cov+0.55,d);
+          lum=mix(lum,mix(lit,1.0,0.3)*(0.7+0.3*(1.0-dens)),c);
+          acc=1.0-(1.0-acc)*(1.0-c);
+        }
+        acc*=smoothstep(0.0,0.22,k)*mix(smoothstep(-0.8,-0.05,uv.x),1.0,smoothstep(0.32,0.68,k));
+        float full=smoothstep(0.6,0.97,k);
+        float y=gl_FragCoord.y/res.y;
+        vec3 sky=mix(vec3(0.906,0.855,0.741),vec3(0.831,0.878,0.847),smoothstep(0.1,0.9,y));
+        vec3 cl=mix(vec3(0.78,0.83,0.86),vec3(1.0,0.985,0.955),clamp(lum*1.08,0.0,1.0));
+        cl+=vec3(1.0,0.8,0.55)*0.05*smoothstep(0.35,1.0,y)*(1.0-full);
+        vec3 c=mix(cl,sky,full);
+        gl_FragColor=vec4(c,max(acc,full));
+      }`})));
+  // clouds are drawn smaller and scaled up: just as soft, far lighter on the graphics chip
+  const rt=new THREE.WebGLRenderTarget(2,2,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false});
+  const cScene=new THREE.Scene();
+  cScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{tex:{value:rt.texture}},transparent:true,depthTest:false,depthWrite:false,
+    vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}`,
+    fragmentShader:`uniform sampler2D tex;varying vec2 vUv;void main(){gl_FragColor=texture2D(tex,vUv);}`})));
+  // marker point in the Earth's frame
+  const target=ll(39.6,2.9);
+  let W=0,H=0,dpr=1;
+  function size(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,1.75);
+    renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);camera.aspect=W/H;camera.clearViewOffset();camera.updateProjectionMatrix();rt.setSize(Math.max(2,Math.round(W*dpr*.6)),Math.max(2,Math.round(H*dpr*.6)));OU.res.value.set(rt.width,rt.height);}
+  size();addEventListener("resize",size,{passive:true});
+  const tmp=new THREE.Vector3(),camDir=new THREE.Vector3();
+  function startDist(){const v=16*D,hh=Math.atan(Math.tan(v)*camera.aspect);return 1/Math.sin((camera.aspect<1?.88:.68)*Math.min(v,hh));}
+  return {
+    frame(p,time,shift){
+      U.ready.value=lerp(U.ready.value,loaded>=1?1:0,.05);
+      const g=eio(clamp(p/.44)),r=eo(clamp(p/.46));
+      let d=lerp(startDist(),2.05,g);if(p>.44)d=lerp(2.05,1.09,eio(ss(.44,.6,p)));if(p>.6)d=lerp(1.09,1.032,ss(.6,.75,p));
+      U.cAmt.value=1-ss(.3,.47,p);
+      const drift=7*Math.sin(time/16000)*(1-r);
+      const lat=lerp(16,39.6,r),lon=lerp(-30+drift,2.9,r);
+      globe.rotation.set(lat*D,-(lon+90)*D,0);
+      camera.position.set(0,0,d);camera.lookAt(0,0,0);camera.setViewOffset(W,H,0,-H*(shift||0),W,H);
+      stars.rotation.y=-(lon+90)*D*.25;stars.rotation.x=lat*D*.25;
+      U.shift.value=time*.0000018;
+      AU.fade.value=1-ss(.44,.58,p);
+      OU.k.value=ss(.645,.745,p);OU.t.value=time*.001;
+      renderer.clear();renderer.render(scene,camera);
+      if(OU.k.value>0){renderer.setRenderTarget(rt);renderer.setClearColor(0x000000,0);renderer.clear();renderer.render(oScene,oCam);renderer.setRenderTarget(null);renderer.setClearColor(0x000000,1);renderer.render(cScene,oCam);}
+      // project Mallorca for the label
+      tmp.copy(target).multiplyScalar(1.002).applyEuler(globe.rotation);
+      camDir.copy(camera.position).sub(tmp).normalize();
+      const facing=tmp.clone().normalize().dot(camDir);
+      tmp.project(camera);
+      return {x:(tmp.x*.5+.5)*W,y:(-tmp.y*.5+.5)*H,vis:facing>.15};
+    },
+    dispose(){rt.dispose();renderer.dispose();}
+  };
+}
+
+
+
+
+
+/* ---------- orbit: click anywhere or scroll, and fly in ---------- */
+const orbit=$("orbit"),haze=$("haze"),marker=$("marker");
+let flying=null,orbitOn=false;
+function arrive(){html.classList.add("arrived");}
+if(!RM&&window.THREE&&webglOK()&&scrollY<20&&!location.hash){
+  G=makeGlobe();orbitOn=true;html.classList.add("has-orbit","locked");
+  if(!FINE)$("tap").textContent="Tap anywhere to arrive";
+  const begin=()=>{if(flying||!orbitOn)return;flying=performance.now();orbit.classList.add("flying");};
+  orbit.addEventListener("click",begin);
+  orbit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();begin();}});
+  const block=e=>{if(!orbitOn)return;e.preventDefault();begin();};
+  addEventListener("wheel",block,{passive:false});
+  addEventListener("touchmove",block,{passive:false});
+  addEventListener("keydown",e=>{if(orbitOn&&["ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();begin();}});
+  const D=7200;let landedOnce=false;
+  (function fly(time){
+    if(!orbitOn)return;
+    const u=flying?clamp((time-flying)/D):0,p=u<.58?.6*eio(u/.58):u<.72?.6+.04*((u-.58)/.14):.64+.12*Math.pow((u-.72)/.28,1.7);
+    const m=G.frame(p,time,.07*(1-ss(0,.3,p)));
+    marker.style.opacity=(ss(.12,.24,p)*(1-ss(.46,.55,p))*(m.vis?1:0)).toFixed(3);
+    marker.style.transform="translate("+(m.x-4.5).toFixed(1)+"px,"+(m.y-15).toFixed(1)+"px)";
+    haze.style.opacity=ss(.7,.745,p).toFixed(3);
+    if(p>.715&&!landedOnce){landedOnce=true;arrive();}
+    orbit.style.opacity=(1-ss(.735,.76,p)).toFixed(3);
+    if(u>=1){orbitOn=false;html.classList.remove("has-orbit","locked");orbit.remove();G.dispose();G=null;return;}
+    requestAnimationFrame(fly);
+  })(performance.now());
+}else{orbit.remove();arrive();}
+
+/* ---------- scroll scenes ---------- */
+const hero=$("top"),track=$("track"),paDim=$("paDim"),hIn=$("hIn"),ibox=$("ibox"),isleSvg=ibox.querySelector("svg"),itxt=document.querySelector(".itxt");
+const isleO=$("isleO"),isleG=$("isleG"),isleF=$("isleF"),pins=[...document.querySelectorAll(".isle .pl")],more=$("more");
+const nextc=$("nextc"),chF=$("chF"),chE=$("chE"),promOv=$("prom"),tab=$("tab"),close=$("close"),cFrame=$("cFrame"),cImg=$("cImg"),quote=$("quote");
+const PIN=[[89,23.5],[38,35.5],[37.5,62.5],[66.5,95]];
+let L=600;try{L=isleO.getTotalLength();}catch(e){}
+[isleO,isleG].forEach(p=>{p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
+let heroA=0,heroGo=0,lastT=0,gliding=false,jS=0,lastKey="",lastTE=-1,lastCK="",skip=false;
+
+/* the map camera: [journey point, zoom, centre x, centre y] in island units
+   arrive over the whole island, lean gently toward Deia while the promise reads, ease back out, then glide across and dive into Palma */
+/* chapters on the map: 0 the island, .25 Deia and the promise, .5 Formentor and the island's story, .75 Es Trenc and who looks after you, 1 Palma and the planner */
+const JST=[0,.25,.5,.75,1];
+let CAM=[];
+function buildCAM(){
+  const vw=innerWidth,vh=innerHeight,bw=Math.min(vw*.92,vh*1.04),bh=bw*96/112,wide=vw>=900;
+  // centre the view so a place sits beside its text: to the right on wide screens, above it on phones
+  const at=(px,py,z,fx,fy)=>{const w=112/z,h=96/z;return [z,px-(fx*vw-vw/2)/bw*w,py-(fy*vh-vh/2)/bh*h];};
+  const F=wide?at(89,23.5,3.3,.7,.42):at(89,23.5,3.0,.56,.22),E=wide?at(66.5,95,2.6,.5,.8):at(66.5,95,2.4,.5,.8);
+  CAM=[[0,1,60,58],[.06,1,60,58],[.25,1.8,49,47],[.5,F[0],F[1],F[2],.55],[.75,E[0],E[1],E[2],.6],[.95,8,37.5,62.5,.35],[1,8.6,37.5,62.5]];
+}
+buildCAM();addEventListener("resize",buildCAM,{passive:true});
+const CAMS=[[0,1,60,58],[.08,1,60,58],[.3,1.1,58,58],[.92,8,37.5,62.5],[1,8.6,37.5,62.5]];
+function cam(j,P){P=P||CAM;
+  for(let i=1;i<P.length;i++){if(j<=P[i][0]){const a=P[i-1],b=P[i],t=esine(clamp((j-a[0])/((b[0]-a[0])||1)));
+    const u=clamp((j-a[0])/((b[0]-a[0])||1));return [Math.exp(lerp(Math.log(a[1]),Math.log(b[1]),t)-(b[4]||0)*Math.sin(Math.PI*u)),lerp(a[2],b[2],t),lerp(a[3],b[3],t)];}}
+  const c=P[P.length-1];return [c[1],c[2],c[3]];
+}
+/* a: the arrival and island sequence, j: the map journey */
+function applyScene(a,j,sk){
+  const vw=innerWidth,s=eio(ss(0,.2,a));
+  track.style.transform="translate3d("+(-s*vw).toFixed(1)+"px,0,0)";
+  paDim.style.opacity=(s*.7).toFixed(3);
+  hIn.style.transform="translateX("+(s*vw*.35).toFixed(1)+"px)";
+  const off=(L*(1-eio(ss(.12,.46,a)))).toFixed(1);
+  isleO.style.strokeDashoffset=off;isleG.style.strokeDashoffset=off;
+  isleF.style.opacity=(ss(.36,.5,a)*.12*(1-ss(.1,.3,j))).toFixed(3);
+  // the island fades behind the words, then comes back for the journey and dims behind each scene
+  const dis=ss(.56,.72,a),back=ss(0,.1,j);
+  const win=(c,w)=>ss(c-.07,c-.012,j)*(1-ss(c+.012,c+.07,j)),wP=win(.25),wF=win(.5),wE=win(.75);
+  const op=lerp(1-.9*dis,.9,back)*(sk?1:(1-.62*wP-.12*wF-.12*wE))*(1-.72*ss(.9,1,j));
+  ibox.style.opacity=op.toFixed(3);
+  ibox.style.transform="translate(-50%,-50%) scale("+(1+.08*dis*(1-back)).toFixed(4)+")";
+  const c=cam(j,sk?CAMS:CAM),z=c[0],w=112/z,h=96/z;
+  isleSvg.setAttribute("viewBox",(c[1]-w/2).toFixed(3)+" "+(c[2]-h/2).toFixed(3)+" "+w.toFixed(3)+" "+h.toFixed(3));
+  const zs=Math.pow(z,.82);
+  isleSvg.style.setProperty("--sw",(.45/zs).toFixed(4));isleSvg.style.setProperty("--gw",(1.5/zs).toFixed(4));
+  const out=1-ss(.02,.12,j),pw=c=>ss(c-.1,c-.03,j)*(1-ss(c+.03,c+.1,j)),keep=sk?[out,out,Math.max(out,ss(.3,.45,j)),out]:[Math.max(out,pw(.5)),Math.max(out,pw(.25)),Math.max(out,ss(.86,.94,j)),Math.max(out,pw(.75))];
+  pins.forEach((g,i)=>{const k=eo(ss(.4+i*.035,.46+i*.035,a))*keep[i];g.style.opacity=k.toFixed(3);
+    const p=PIN[i];g.setAttribute("transform","translate("+p[0]+" "+p[1]+") scale("+(1/z).toFixed(4)+") translate("+(-p[0])+" "+(-p[1])+")");});
+  const n=bigWords.length;
+  bigWords.forEach((wd,i)=>{const a0=.68+(i/n)*.18,k=eo(ss(a0,a0+.09,a));
+    wd.style.opacity=k.toFixed(3);wd.style.transform="translateY("+((1-k)*36).toFixed(1)+"px)";wd.style.filter=k<.999?"blur("+((1-k)*6).toFixed(1)+"px)":"none";});
+  const mo=ss(.88,1,a);more.style.opacity=mo.toFixed(3);more.style.transform="translateY("+((1-mo)*16).toFixed(1)+"px)";
+  // the words drift up and away as the journey begins
+  const mx=ss(0,.1,j);
+  itxt.style.opacity=(1-mx).toFixed(3);
+  itxt.style.transform="translate(-50%,-50%) translateY("+(-mx*60).toFixed(1)+"px)";
+  itxt.style.filter=mx>.001?"blur("+(mx*6).toFixed(2)+"px)":"none";
+  // the promise arrives all at once as the dive settles, and leaves as the map pulls back
+  const pin=eo(ss(.18,.245,j)),pout=ss(.255,.32,j),po=sk?0:pin*(1-pout);
+  promOv.style.opacity=po.toFixed(3);
+  promOv.style.transform="translateY("+((1-pin)*44-pout*44).toFixed(1)+"px) scale("+(.965+.035*pin-.02*pout).toFixed(4)+")";
+  promOv.classList.toggle("on",po>.5);
+  nextc.classList.toggle("on",!sk&&a>.999&&j<.8&&Math.abs(j-Math.round(j*4)/4)<.006);
+  [[chF,.5],[chE,.75]].forEach(([el,c])=>{const i=eo(ss(c-.07,c-.008,j)),o=ss(c+.008,c+.07,j),v=sk?0:i*(1-o);
+    el.style.opacity=v.toFixed(3);el.classList.toggle("on",v>.5);
+    el.style.setProperty("--dy",((1-i)*30-o*30).toFixed(1)+"px");});
+}
+addEventListener("resize",()=>{lastKey="";lastTE=-1;lastCK="";},{passive:true});
+function tick(time){
+  const vh=innerHeight,dt=Math.min(.1,Math.max(0,(time-lastT)/1000));lastT=time;
+  const hr=hero.getBoundingClientRect(),q=clamp(-hr.top/(hr.height-vh));
+  {const tgt=clamp(q/.18);heroA=RM?tgt:(tgt>heroA?Math.min(tgt,heroA+dt/4.2):Math.max(tgt,heroA-dt/1.4));}
+  const jT=heroA>.999?clamp((q-.2)/.8):0;
+  jS=RM?jT:jS+(jT-jS)*(1-Math.exp(-dt/.11));if(Math.abs(jT-jS)<.0002)jS=jT;
+  if(skip&&!gliding&&(jT<.001||jT>.999)&&Math.abs(jT-jS)<.002)skip=false;
+  if(hr.bottom>0){const key=heroA.toFixed(4)+"|"+jS.toFixed(4)+"|"+innerWidth+"|"+skip;if(key!==lastKey){lastKey=key;applyScene(heroA,jS,skip);}}
+  // the planner card rises out of the blue
+  const pr=tab.getBoundingClientRect(),e=RM?1:eio(clamp((vh*1.05-pr.top)/(vh*.95)));
+  if(Math.abs(e-lastTE)>.0004){lastTE=e;
+    tab.style.transform="translateY("+((1-e)*120).toFixed(1)+"px) scale("+(.9+.1*e).toFixed(4)+")";
+    tab.style.opacity=(.25+.75*e).toFixed(3);}
+  if(e>.55)$("plan").classList.add("live");
+  // the framed bay grows toward you, then the quote rises line by line
+  const cr=close.getBoundingClientRect();
+  if(cr.top<vh&&cr.bottom>0){
+    const cp=RM?1:clamp(-cr.top/(cr.height-vh)+.3),f=eio(clamp(cp/.85));
+    const ck=f.toFixed(4)+"|"+innerWidth;
+    if(ck!==lastCK){lastCK=ck;const small=innerWidth<700;
+      const tb=lerp(small?24:21,8,f),lr=lerp(small?10:18,3,f);
+      cFrame.style.clipPath="inset("+tb.toFixed(2)+"% "+lr.toFixed(2)+"% round 32px)";
+      cImg.style.transform="translateY("+((1-f)*-2.5).toFixed(2)+"%) scale("+lerp(1.25,1.04,f).toFixed(4)+")";}
+    if(cp>.52)quote.classList.add("in");else if(cp<.36)quote.classList.remove("in");
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* smooth guided scrolling */
+function glide(toY,o){
+  o=o||{};if(RM){scrollTo(0,toY);if(o.done)o.done();return;}
+  const locked=!!o.locked,from=scrollY,dist=toY-from;
+  const dur=o.dur||(locked?clamp(Math.abs(dist)*1.4,900,1500):clamp(Math.abs(dist)/1.4,900,4200));let t0=null;
+  const block=e=>e.preventDefault();
+  const evs=locked?[]:["wheel","touchstart","keydown"];
+  const stop=()=>{gliding=false;evs.forEach(ev=>removeEventListener(ev,stop));
+    if(locked)setTimeout(()=>{removeEventListener("wheel",block);removeEventListener("touchmove",block);},650);};
+  if(locked){addEventListener("wheel",block,{passive:false});addEventListener("touchmove",block,{passive:false});}
+  evs.forEach(ev=>addEventListener(ev,stop,{passive:true}));
+  gliding=true;
+  const step=t=>{if(!gliding)return;if(t0===null)t0=t;const k=clamp((t-t0)/dur);scrollTo(0,from+dist*(o.ease||eio)(k));
+    if(k<1)requestAnimationFrame(step);else{stop();if(o.done)o.done();}};
+  requestAnimationFrame(step);
+}
+const planTop=()=>$("plan").getBoundingClientRect().top+scrollY;
+/* one small scroll, swipe or key press carries you to the next scene and plays it in full */
+const stops=()=>{const b=hero.offsetTop,R=hero.offsetHeight-innerHeight;return [b,b+R*.2].concat(JST.slice(1,4).map(x=>b+R*(.2+.8*x)),[planTop()]);};
+let chBusy=false,chArmed=true,lastWheel=0,wAcc=0,upGlide=false,lastDir=0,lastAbs=0;
+const chDur=(i,from)=>i===1&&from===0?4300:i<from?1900:i===5?2600:2300;
+function goStop(dir){
+  const S=stops(),y=scrollY;let i=-1;
+  if(dir>0){for(let k=0;k<S.length;k++)if(S[k]>y+2){i=k;break;}}
+  else{for(let k=S.length-1;k>=0;k--)if(S[k]<y-2){i=k;break;}}
+  if(i<0)return;
+  const from=S.findIndex(v=>Math.abs(v-y)<3);
+  chBusy=true;chArmed=false;lastDir=dir;upGlide=dir<0;if(upGlide&&i>0)di.classList.remove("hide");
+  glide(S[i],{locked:true,dur:chDur(i,from),ease:eio,done:()=>{upGlide=false;setTimeout(()=>{chBusy=false;},120);}});
+}
+function chZone(dir){
+  if(html.classList.contains("has-orbit")||pgOpen||skip)return false;
+  const S=stops(),y=scrollY;return dir>0?(y>=S[0]-2&&y<S[5]-2):(y>S[0]+2&&y<=S[5]+2);
+}
+addEventListener("wheel",e=>{
+  const now=performance.now(),dir=Math.sign(e.deltaY);if(!dir)return;
+  if(!chZone(dir)){lastWheel=now;return;}
+  e.preventDefault();
+  const ab=Math.abs(e.deltaY);
+  if(chBusy||gliding){lastWheel=now;lastAbs=ab;wAcc=0;return;}
+  // coasting from the last swipe is ignored, but a pause, a change of direction or a fresh push starts the next scene
+  if(!chArmed){if(now-lastWheel>160||dir!==lastDir||ab>lastAbs*1.6+4)chArmed=true;else{lastWheel=now;lastAbs=ab;return;}}
+  lastAbs=ab;
+  if(now-lastWheel>220)wAcc=0;lastWheel=now;wAcc+=Math.abs(e.deltaY)*(e.deltaMode===1?30:1);
+  if(wAcc>18){wAcc=0;goStop(dir);}
+},{passive:false});
+let tY=null,tDir=0;
+addEventListener("touchstart",e=>{tY=e.touches[0].clientY;tDir=0;},{passive:true});
+addEventListener("touchmove",e=>{if(tY===null)return;const dy=tY-e.touches[0].clientY;
+  if(!tDir&&Math.abs(dy)>6)tDir=Math.sign(dy);
+  if(tDir&&chZone(tDir)||chBusy)e.preventDefault();},{passive:false});
+addEventListener("touchend",e=>{if(tY===null)return;const dy=tY-(e.changedTouches[0]||{clientY:tY}).clientY;tY=null;
+  if(Math.abs(dy)>34&&!chBusy&&!gliding&&chZone(Math.sign(dy)))goStop(Math.sign(dy));},{passive:true});
+nextc.addEventListener("click",()=>{if(!chBusy&&!gliding&&chZone(1))goStop(1);});
+$("top").addEventListener("click",e=>{
+  if(e.target.closest("a,button,input,label,select,textarea,.opt,.di"))return;
+  const S=stops(),y=scrollY,at=S.findIndex(v=>Math.abs(v-y)<4);
+  if(at>=1&&at<=4&&!chBusy&&!gliding&&chZone(1))goStop(1);
+});
+addEventListener("keydown",e=>{
+  const k=e.key,dir=["ArrowDown","PageDown"," "].includes(k)?1:["ArrowUp","PageUp"].includes(k)?-1:0;
+  if(!dir||e.target.closest("input,textarea,select,[contenteditable]")||!chZone(dir))return;
+  e.preventDefault();if(!chBusy&&!gliding)goStop(dir);});
+/* Plan your stay: the island plays, then the map journey carries you to the planner */
+function tour(){
+  heroGo=1;
+  const vh=innerHeight,msgEnd=hero.offsetTop+(hero.offsetHeight-vh)*.2;
+  chBusy=true;
+  // the island scene finishes at its own pace, holds a beat for the words, then flies straight to the planner
+  const fly=()=>{skip=true;glide(planTop(),{locked:true,dur:4400,ease:eio,done:()=>{chBusy=false;}});};
+  const ready=()=>{if(heroA>.999)setTimeout(fly,650);else requestAnimationFrame(ready);};
+  glide(msgEnd,{locked:true,dur:4300,ease:eio,done:ready});
+}
+$("go").addEventListener("click",e=>{e.preventDefault();tour();});
+
+/* ---------- dynamic island ---------- */
+const di=$("di"),diPill=$("diPill");
+function openDI(){di.classList.add("open");diPill.setAttribute("aria-expanded","true");}
+function closeDI(){di.classList.remove("open");diPill.setAttribute("aria-expanded","false");}
+diPill.addEventListener("click",e=>{e.stopPropagation();di.classList.contains("open")?closeDI():openDI();});
+if(FINE){di.addEventListener("mouseenter",openDI);di.addEventListener("mouseleave",closeDI);}
+document.addEventListener("click",e=>{if(!e.target.closest("#di"))closeDI();});
+let lastY=scrollY;
+addEventListener("scroll",()=>{
+  const y=scrollY,d=y-lastY;lastY=y;
+  if(html.classList.contains("has-orbit"))return;
+  const pr=$("plan").getBoundingClientRect(),onPlan=pr.top<innerHeight*.7&&pr.bottom>innerHeight*.3;
+  if(d>3||(gliding&&!upGlide)||onPlan||pgOpen){if(!di.classList.contains("hide")){di.classList.add("hide");closeDI();}}
+  else if(d<-3&&y>40)di.classList.remove("hide");
+},{passive:true});
+function toPlan(delay){setTimeout(()=>{skip=planTop()-scrollY>innerHeight;glide(planTop());},delay||0);}
+$("diPlan").addEventListener("click",e=>{e.preventDefault();const was=pgOpen;closeDI();closePage();toPlan(was?500:0);});
+
+/* ---------- pages: About Insula and The island ---------- */
+const pg=$("pg"),pgScroll=$("pgScroll"),views=[...pg.querySelectorAll(".pg-view")],tabsB=[...pg.querySelectorAll(".pg-tabs button")];
+let pgOpen=false;
+const pio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");pio.unobserve(en.target);}}),{root:pgScroll,threshold:.12});
+function showView(v){
+  views.forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  tabsB.forEach(b=>{const on=b.dataset.t===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
+  pgScroll.scrollTop=0;
+  const cur=views.find(x=>x.dataset.v===v);
+  cur.querySelectorAll(".rv").forEach(el=>{el.classList.remove("in");pio.observe(el);});
+  try{history.replaceState(null,"","#"+v);}catch(e){}
+}
+function openPage(v){
+  pgOpen=true;pg.classList.add("open");pg.setAttribute("aria-hidden","false");html.classList.add("locked");di.classList.add("hide");
+  showView(v);setTimeout(()=>$("pgX").focus({preventScroll:true}),400);
+}
+function closePage(){
+  if(!pgOpen)return;pgOpen=false;pg.classList.remove("open");pg.setAttribute("aria-hidden","true");
+  if(!html.classList.contains("has-orbit"))html.classList.remove("locked");
+  try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+}
+document.querySelectorAll(".chap-a[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openPage(a.dataset.page);}));
+di.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();closeDI();openPage(a.dataset.page);}));
+tabsB.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.t)));
+$("pgX").addEventListener("click",closePage);
+$("pgDim").addEventListener("click",closePage);
+pg.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();closePage();toPlan(500);}));
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeDI();closePage();}});
+if(/^#(about|island)$/.test(location.hash))setTimeout(()=>openPage(location.hash.slice(1)),300);
+
+/* ---------- cursor and magnetic ---------- */
+if(FINE&&!RM){
+  const cur=$("cur");let cx=-100,cy=-100,tx=-100,ty=-100;
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;},{passive:true});
+  (function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform="translate3d("+cx.toFixed(1)+"px,"+cy.toFixed(1)+"px,0) translate(-50%,-50%)";requestAnimationFrame(loop);})();
+  const hot="a,button,.card,.orbit,.opt";
+  document.addEventListener("pointerover",e=>{if(e.target.closest(hot))cur.classList.add("big");});
+  document.addEventListener("pointerout",e=>{if(e.target.closest(hot))cur.classList.remove("big");});
+  document.querySelectorAll(".mag").forEach(el=>{
+    el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();
+      el.style.transform="translate("+((e.clientX-r.left-r.width/2)*.25).toFixed(1)+"px,"+((e.clientY-r.top-r.height/2)*.35).toFixed(1)+"px)";});
+    el.addEventListener("pointerleave",()=>{el.style.transform="";});
+  });
+  document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;
+    const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");},{passive:true});
+}
+
+/* ---------- design your mallorca ---------- */
+const LIKES=["Hidden coves by private boat","Mountain walks and stone villages","Fine dining and local wine",
+  "A wedding, birthday or anniversary","A private villa in total quiet","Finding a home on the island"];
+const WHEN=["This summer","In the spring","In the autumn","I am not sure yet"];
+const RELAY={whatsapp:"14079681795",email:"insula.help@gmail.com"};
+const A={likes:[],when:"",name:"",contact:""};
+let at=0;
+const plan=$("plan"),pHead=$("pHead"),pH=$("pH"),pSub=$("pSub"),pBody=$("pBody"),pBack=$("pBack"),pNext=$("pNext"),pErr=$("pErr"),pBar=$("pBar");
+let DB=null;(async()=>{try{DB=await claude.use("db");}catch(e){}})();
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PL='<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>';
+const CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.8 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+const EM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+const opt=(t,on,i)=>'<button type="button" class="opt'+(on?" on":"")+'" style="--i:'+i+'" aria-pressed="'+on+'"><span class="t">'+esc(t)+'</span><span class="tk">'+PL+CK+'</span></button>';
+function head(h,sub,anim){if(anim){pHead.classList.remove("swap");void pHead.offsetWidth;pHead.classList.add("swap");}
+  pH.innerHTML=h;pSub.textContent=sub;}
+function render(anim,base){
+  pErr.textContent="";pBar.hidden=false;
+  const b=' style="--b:'+(base||0)+'s"';
+  if(at===0){
+    head('Your time in <em>Mallorca</em>',"Choose everything you would enjoy",anim);
+    pBody.innerHTML='<div class="opts" id="opts"'+b+'>'+LIKES.map((l,i)=>opt(l,A.likes.includes(l),i)).join("")+'</div>';
+    pBody.querySelectorAll(".opt").forEach((x,i)=>x.onclick=()=>{const l=LIKES[i];
+      A.likes=A.likes.includes(l)?A.likes.filter(y=>y!==l):A.likes.concat(l);
+      x.classList.toggle("on");x.setAttribute("aria-pressed",x.classList.contains("on"));syncNext(true);});
+    pBack.hidden=true;pNext.hidden=false;syncNext();
+  }else if(at===1){
+    head("When would you like to come","Choose one",anim);
+    pBody.innerHTML='<div class="opts" id="opts"'+b+'>'+WHEN.map((w,i)=>opt(w,A.when===w,i)).join("")+'</div>';
+    pBody.querySelectorAll(".opt").forEach((x,i)=>x.onclick=()=>{A.when=WHEN[i];
+      pBody.querySelectorAll(".opt").forEach(y=>y.classList.remove("on"));x.classList.add("on");setTimeout(()=>go(1),RM?0:380);});
+    pBack.hidden=false;pNext.hidden=true;
+  }else if(at===2){
+    head('Where can we <em>reach you</em>',"We reply personally within 48 hours",anim);
+    pBody.innerHTML='<div class="fields" id="opts"><input id="fn" type="text" placeholder="Your name" autocomplete="name" value="'+esc(A.name)+'">'+
+      '<input id="fc" type="text" placeholder="Email or phone" autocomplete="email" value="'+esc(A.contact)+'">'+
+      '<div class="send"><a class="wa" id="sWa" target="_blank" rel="noopener" href="#">'+WA+'Send on WhatsApp</a>'+
+      '<a class="em" id="sEm" href="#">'+EM+'Send by email</a></div></div>';
+    const fn=$("fn"),fc=$("fc");
+    [fn,fc].forEach(f=>f.addEventListener("input",()=>{A.name=fn.value.trim();A.contact=fc.value.trim();links();pErr.textContent="";}));
+    ["sWa","sEm"].forEach(id=>$(id).addEventListener("click",e=>{
+      if(!valid()){e.preventDefault();return;}
+      try{if(DB)DB.collection("enquiries").add({...A,createdAt:new Date().toISOString(),source:"website"});}catch(err){}
+      setTimeout(()=>{at=3;swap();},600);}));
+    links();pBack.hidden=false;pNext.hidden=true;
+    if(FINE)setTimeout(()=>fn.focus({preventScroll:true}),500);
+  }else{
+    head('Thank you, <em>'+esc(A.name.split(/\s+/)[0])+'</em>',"Just press send and we will be in touch",anim);
+    pBody.innerHTML="";pBar.hidden=true;
+  }
+}
+function msg(){return ["Hello, I would love to plan a stay in Mallorca","","Name: "+A.name,"I would love: "+A.likes.join(", "),"When: "+A.when,"Contact: "+A.contact].join("\n");}
+function links(){const w=$("sWa"),m=$("sEm");if(!w)return;
+  w.href="https://wa.me/"+RELAY.whatsapp+"?text="+encodeURIComponent(msg());
+  m.href="mailto:"+RELAY.email+"?subject="+encodeURIComponent("Mallorca trip for "+(A.name||"a guest"))+"&body="+encodeURIComponent(msg());}
+function valid(){
+  if(!A.name){pErr.textContent="Please add your name";$("fn").focus();return false;}
+  const isMail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(A.contact),isPhone=A.contact.replace(/\D/g,"").length>=7;
+  if(!isMail&&!isPhone){pErr.textContent="Please add an email or phone number";$("fc").focus();return false;}
+  return true;}
+function syncNext(pop){const ok=A.likes.length>0;pNext.disabled=!ok;
+  if(pop&&ok){pNext.classList.remove("pop");void pNext.offsetWidth;pNext.classList.add("pop");}}
+function swap(){const o=$("opts");
+  if(o&&!RM){o.classList.add("out");setTimeout(()=>render(true,0),330);}else render(true,0);}
+function go(dir){at+=dir;swap();
+  const top=plan.getBoundingClientRect().top;if(top<-40||top>innerHeight*.4)glide(planTop());}
+pNext.onclick=()=>{if(at===0&&!A.likes.length){pErr.textContent="Choose at least one";return;}go(1);};
+pBack.onclick=()=>go(-1);
+render(false,.8);
+
+
+</script>
+</body>
+</html>

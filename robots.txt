@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://insulamallorca.com/sitemap.xml
